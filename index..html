@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Nasir Zari Corner — Ladies handmade boutique in Karachi Bazaar-e-Faisal, Karachi, Pakistan. Traditional Pakistani embroidery, zari work, wedding wear, party wear, and formal clothing."
+  />
+  <title>Nasir Zari Corner — Where Tradition Meets Timeless Elegance</title>
+
+  <!-- Google Fonts: Playfair Display / Cormorant Garamond for luxury serif headings & Inter for readable UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            obsidian: '#100D0B',
+            champagne: '#C6A46A',
+            ivory: '#F7F2EA',
+            beige: '#E8DCCB',
+            cocoa: '#33251D'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React & Babel Standalone for Single-File Browser Execution -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F7F2EA;
+      color: #100D0B;
+      margin: 0;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef } = React;
+
+    // ========================================================================
+    // INLINE SVG ICONS (Zero external icon bundle dependencies required)
+    // ========================================================================
+    const Icon = ({ path, className = 'w-5 h-5', fill = 'none' }) => (
+      <svg
+        viewBox="0 0 24 24"
+        fill={fill}
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        {path}
+      </svg>
+    );
+
+    const SearchIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </>
+        }
+      />
+    );
+
+    const HeartIcon = ({ className = 'w-5 h-5', filled = false }) => (
+      <Icon
+        className={className}
+        fill={filled ? 'currentColor' : 'none'}
+        path={
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        }
+      />
+    );
+
+    const BagIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </>
+        }
+      />
+    );
+
+    const MenuIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </>
+        }
+      />
+    );
+
+    const CloseIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </>
+        }
+      />
+    );
+
+    const ChevronRightIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon className={className} path={<polyline points="9 18 15 12 9 6" />} />
+    );
+
+    const ArrowUpRightIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </>
+        }
+      />
+    );
+
+    const SparklesIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+          </>
+        }
+      />
+    );
+
+    const LayersIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </>
+        }
+      />
+    );
+
+    const AwardIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <circle cx="12" cy="8" r="7" />
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+          </>
+        }
+      />
+    );
+
+    const HeadphonesIcon = ({ className = 'w-5 h-5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </>
+        }
+      />
+    );
+
+    const BriefcaseIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </>
+        }
+      />
+    );
+
+    const PlayIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon className={className} path={<polygon points="5 3 19 12 5 21 5 3" />} />
+    );
+
+    const MapPinIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </>
+        }
+      />
+    );
+
+    const PhoneIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        }
+      />
+    );
+
+    const MailIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </>
+        }
+      />
+    );
+
+    const MessageIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        }
+      />
+    );
+
+    const CheckIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </>
+        }
+      />
+    );
+
+    const EyeIcon = ({ className = 'w-3.5 h-3.5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </>
+        }
+      />
+    );
+
+    const TrashIcon = ({ className = 'w-4 h-4' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </>
+        }
+      />
+    );
+
+    const PlusIcon = ({ className = 'w-3.5 h-3.5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </>
+        }
+      />
+    );
+
+    const MinusIcon = ({ className = 'w-3.5 h-3.5' }) => (
+      <Icon className={className} path={<line x1="5" y1="12" x2="19" y2="12" />} />
+    );
+
+    const UploadIcon = ({ className = 'w-3.5 h-3.5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </>
+        }
+      />
+    );
+
+    const ExternalLinkIcon = ({ className = 'w-3.5 h-3.5' }) => (
+      <Icon
+        className={className}
+        path={
+          <>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </>
+        }
+      />
+    );
+
+    // ========================================================================
+    // GITHUB PAGES-COMPATIBLE ASSET RESOLVER (Relative ./ paths for subpaths)
+    // ========================================================================
+    function resolveGhPagesAsset(assetNameOrUrl) {
+      if (!assetNameOrUrl) return '';
+      const trimmed = String(assetNameOrUrl).trim();
+      if (
+        trimmed.startsWith('http://') ||
+        trimmed.startsWith('https://') ||
+        trimmed.startsWith('data:') ||
+        trimmed.startsWith('blob:')
+      ) {
+        return trimmed;
+      }
+      const normalizedName = trimmed.replace(/^(\.\/|\/|public\/|assets\/|images\/)+/i, '');
+      return `./${normalizedName}`;
+    }
+
+    const DROPPED_IN_ASSETS = {
+      ownerCutoutPng: 'Gemini_Generated_Image_b12923644a8ae4d1.png',
+      previousCutoutPng: 'watermarked_img_13904526556523437922.png',
+      originalShopPhoto: 'Gemini_Generated_Image_e57e6f97044190e1.jpeg'
+    };
+
+    const OWNER_PORTRAIT_CANDIDATES = [
+      resolveGhPagesAsset(DROPPED_IN_ASSETS.ownerCutoutPng),
+      resolveGhPagesAsset(DROPPED_IN_ASSETS.previousCutoutPng),
+      resolveGhPagesAsset(DROPPED_IN_ASSETS.originalShopPhoto)
+    ];
+
+    const FACEBOOK_REFERENCE_URL =
+      'https://www.facebook.com/p/Yasirs-Collections-100071932162128/';
+
+    // ========================================================================
+    // BOUTIQUE CATALOG & COLLECTION DATA
+    // ========================================================================
+    const OCCASIONS = [
+      {
+        id: 'bridal-wedding',
+        name: 'Bridal & Wedding Wear',
+        categoryKey: 'Wedding Collections',
+        tagline: 'Heirloom zardozi, gota & hand-worked wedding ensembles',
+        accent: 'from-[#281A13] via-[#3B261B] to-[#17110E]',
+        badge: 'Wedding Atelier'
+      },
+      {
+        id: 'party-wear',
+        name: 'Party Wear',
+        categoryKey: 'Luxury Party Wear',
+        tagline: 'Luminous evening silhouettes crafted with delicate zari accents',
+        accent: 'from-[#1B1613] via-[#2F231B] to-[#120F0D]',
+        badge: 'Evening Edit'
+      },
+      {
+        id: 'formal-dresses',
+        name: 'Formal Dresses',
+        categoryKey: 'Traditional Formal Wear',
+        tagline: 'Refined cuts and hand-finished borders for formal gatherings',
+        accent: 'from-[#241B15] via-[#35281F] to-[#15110E]',
+        badge: 'Formal Studio'
+      },
+      {
+        id: 'festive-collections',
+        name: 'Festive Collections',
+        categoryKey: 'Embroidered Suits',
+        tagline: 'Vibrant seasonal palettes with intricate thread & zari work',
+        accent: 'from-[#2B1D14] via-[#402B1E] to-[#18120E]',
+        badge: 'Festive Edit'
+      },
+      {
+        id: 'traditional-zari',
+        name: 'Traditional Zari Dresses',
+        categoryKey: 'Handmade Zari Dresses',
+        tagline: 'Authentic metallic zari motifs rooted in Karachi heritage',
+        accent: 'from-[#1C1511] via-[#31241B] to-[#100D0B]',
+        badge: 'Signature Zari'
+      },
+      {
+        id: 'handmade-embroidery',
+        name: 'Handmade Embroidery',
+        categoryKey: 'Designer Fabrics',
+        tagline: 'Artisan-stitched panels and bespoke handcrafted textiles',
+        accent: 'from-[#221914] via-[#372920] to-[#130F0C]',
+        badge: 'Artisan Craft'
+      }
+    ];
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'nz-01',
+        name: 'Noor-e-Zari Handcrafted Ensemble (Demo)',
+        category: 'Handmade Zari Dresses',
+        occasion: 'Traditional Zari Dresses',
+        pricePKR: 48500,
+        tag: 'New Arrival',
+        fabric: 'Pure Chiffon & Hand-Woven Zari',
+        craftNote: 'Demo catalog item — intricate hand-worked zari detailing along neckline and borders.',
+        sizes: ['S', 'M', 'L', 'XL', 'Custom']
+      },
+      {
+        id: 'nz-02',
+        name: 'Bazaar-e-Faisal Heritage Suit (Demo)',
+        category: 'Embroidered Suits',
+        occasion: 'Festive Collections',
+        pricePKR: 32900,
+        tag: 'Bestseller',
+        fabric: 'Raw Silk & Fine Resham Embroidery',
+        craftNote: 'Demo catalog item — detailed hand embroidery crafted for festive and family celebrations.',
+        sizes: ['S', 'M', 'L', 'XL', 'Custom']
+      },
+      {
+        id: 'nz-03',
+        name: 'Mehfil Champagne Zari Dress (Demo)',
+        category: 'Luxury Party Wear',
+        occasion: 'Party Wear',
+        pricePKR: 56000,
+        tag: 'Limited Edit',
+        fabric: 'Organza & Champagne Zari Threadwork',
+        craftNote: 'Demo catalog item — luminous evening craftsmanship with delicate hand-finished edges.',
+        sizes: ['S', 'M', 'L', 'XL', 'Custom']
+      },
+      {
+        id: 'nz-04',
+        name: 'Shahi Nikah Zardozi Couture (Demo)',
+        category: 'Wedding Collections',
+        occasion: 'Bridal & Wedding Wear',
+        pricePKR: 118000,
+        tag: 'Bridal Edit',
+        fabric: 'Velvet, Tissue & Traditional Zardozi',
+        craftNote: 'Demo catalog item — richly textured bridal ensemble created for wedding ceremonies.',
+        sizes: ['S', 'M', 'L', 'XL', 'Custom']
+      },
+      {
+        id: 'nz-05',
+        name: 'Dastkar Ivory Formal Atelier (Demo)',
+        category: 'Traditional Formal Wear',
+        occasion: 'Formal Dresses',
+        pricePKR: 39500,
+        tag: 'New Arrival',
+        fabric: 'Pure Grip Silk & Hand Embroidery',
+        craftNote: 'Demo catalog item — understated formal elegance tailored for dinners and receptions.',
+        sizes: ['S', 'M', 'L', 'XL', 'Custom']
+      },
+      {
+        id: 'nz-06',
+        name: 'Karachi Karigar Zari Fabric Yardage (Demo)',
+        category: 'Designer Fabrics',
+        occasion: 'Handmade Embroidery',
+        pricePKR: 24500,
+        tag: 'Artisan Yardage',
+        fabric: 'Hand-Embroidered Pure Silk & Net',
+        craftNote: 'Demo catalog item — bespoke unstitched fabric panels ready for custom boutique tailoring.',
+        sizes: ['Unstitched', 'Custom']
+      }
+    ];
+
+    const VIDEO_ARTICLES = [
+      {
+        id: 'vid-1',
+        heading: 'Handmade Zari & Traditional Craft Showcase — Nasir Zari Corner',
+        collectionLabel: 'Handmade Zari Dresses'
+      },
+      {
+        id: 'vid-2',
+        heading: 'Festive & Embroidered Boutique Collection — Karachi Bazaar-e-Faisal',
+        collectionLabel: 'Embroidered Suits'
+      },
+      {
+        id: 'vid-3',
+        heading: 'Wedding & Bridal Handwork Presentation — Nasir Zari Corner',
+        collectionLabel: 'Wedding Collections'
+      },
+      {
+        id: 'vid-4',
+        heading: 'Luxury Party & Formal Dress Highlights — Nasir Zari Corner',
+        collectionLabel: 'Luxury Party Wear'
+      },
+      {
+        id: 'vid-5',
+        heading: 'Artisan Embroidery & Designer Fabric Curation — Nasir Zari Corner',
+        collectionLabel: 'Designer Fabrics'
+      },
+      {
+        id: 'vid-6',
+        heading: 'Timeless Pakistani Craftsmanship at Nasir Zari Corner',
+        collectionLabel: 'Traditional Formal Wear'
+      }
+    ];
+
+    const WHY_CHOOSE_ITEMS = [
+      {
+        title: 'Handmade Craftsmanship',
+        description:
+          'Every piece reflects dedicated handwork, careful finishing, and traditional boutique attention to detail.',
+        icon: SparklesIcon
+      },
+      {
+        title: 'Premium Quality Fabrics',
+        description:
+          'Curated silks, chiffons, organzas, and rich textiles selected for drape, comfort, and longevity.',
+        icon: LayersIcon
+      },
+      {
+        title: 'Traditional Zari & Embroidery',
+        description:
+          'Authentic Pakistani zari and hand-embroidery traditions brought together with refined modern balance.',
+        icon: AwardIcon
+      },
+      {
+        title: 'Personalized Customer Service',
+        description:
+          'Direct boutique guidance at Karachi Bazaar-e-Faisal and via WhatsApp for selections and inquiries.',
+        icon: HeadphonesIcon
+      }
+    ];
+
+    const OWNER_PORTFOLIO_HIGHLIGHTS = [
+      {
+        title: 'Boutique Direction & Curation',
+        detail:
+          'Leads collection selection, fabric sourcing, and traditional zari standards at Nasir Zari Corner in Karachi Bazaar-e-Faisal.'
+      },
+      {
+        title: 'Handmade Zari & Embroidery Standards',
+        detail:
+          'Oversees hand-finished embroidery details, threadwork balance, and garment presentation across festive, formal, and wedding lines.'
+      },
+      {
+        title: 'Direct Client & Order Assistance',
+        detail:
+          'Supports customers with collection inquiries, custom sizing requests, and direct WhatsApp or boutique consultations.'
+      }
+    ];
+
+    function formatPKR(amount) {
+      return `PKR ${Number(amount || 0).toLocaleString('en-PK')}`;
+    }
+
+    function getEmbedVideoUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return null;
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return null;
+
+      const ytMatch = trimmed.match(
+        /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+      );
+      if (ytMatch && ytMatch[1]) {
+        return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+      }
+
+      const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+      }
+
+      if (trimmed.includes('facebook.com') || trimmed.includes('fb.watch')) {
+        return {
+          type: 'iframe',
+          src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+            trimmed
+          )}&show_text=false`
+        };
+      }
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed) || trimmed.startsWith('blob:')) {
+        return { type: 'video', src: trimmed };
+      }
+
+      return { type: 'iframe', src: trimmed };
+    }
+
+    function NasirZariCornerApp() {
+      const [products] = useState(INITIAL_PRODUCTS);
+      const [selectedCategory, setSelectedCategory] = useState('All');
+      const [activeNav, setActiveNav] = useState('Home');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [searchOpen, setSearchOpen] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      const [wishlist, setWishlist] = useState(['nz-01']);
+      const [wishlistOpen, setWishlistOpen] = useState(false);
+
+      const [cart, setCart] = useState([{ productId: 'nz-02', size: 'M', qty: 1 }]);
+      const [cartOpen, setCartOpen] = useState(false);
+
+      const [activeProductModal, setActiveProductModal] = useState(null);
+      const [modalSize, setModalSize] = useState('M');
+
+      const [portfolioOpen, setPortfolioOpen] = useState(false);
+
+      const [videoUrlInput, setVideoUrlInput] = useState('');
+      const [activeVideoUrl, setActiveVideoUrl] = useState('');
+
+      const [whatsappNumber, setWhatsappNumber] = useState('');
+      const [contactPhone, setContactPhone] = useState('');
+      const [contactEmail, setContactEmail] = useState('');
+      const [editingContactInfo, setEditingContactInfo] = useState(false);
+
+      const [contactForm, setContactForm] = useState({
+        name: '',
+        emailOrPhone: '',
+        subject: 'Collection Inquiry',
+        message: ''
+      });
+      const [contactErrors, setContactErrors] = useState({});
+      const [contactSubmitted, setContactSubmitted] = useState(false);
+
+      const [newsletterEmail, setNewsletterEmail] = useState('');
+      const [newsletterStatus, setNewsletterStatus] = useState('');
+
+      const [ownerCandidateIndex, setOwnerCandidateIndex] = useState(0);
+      const [customOwnerPhotoUrl, setCustomOwnerPhotoUrl] = useState('');
+      const ownerPhotoUrl =
+        customOwnerPhotoUrl || OWNER_PORTRAIT_CANDIDATES[ownerCandidateIndex] || '';
+
+      const [toastMessage, setToastMessage] = useState('');
+      const toastTimerRef = useRef(null);
+
+      const showToast = (msg) => {
+        setToastMessage(msg);
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = setTimeout(() => {
+          setToastMessage('');
+        }, 3200);
+      };
+
+      const handleOwnerImageError = () => {
+        if (customOwnerPhotoUrl) {
+          setCustomOwnerPhotoUrl('');
+          setOwnerCandidateIndex(0);
+          return;
+        }
+        setOwnerCandidateIndex((prev) =>
+          prev + 1 < OWNER_PORTRAIT_CANDIDATES.length ? prev + 1 : OWNER_PORTRAIT_CANDIDATES.length
+        );
+      };
+
+      const handleDirectAssetUpload = (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        setCustomOwnerPhotoUrl(objectUrl);
+        showToast(`Loaded "${file.name}" directly for preview.`);
+      };
+
+      const scrollToId = (id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      const handleNavClick = (label) => {
+        setActiveNav(label);
+        setMobileMenuOpen(false);
+        switch (label) {
+          case 'Home':
+            setSelectedCategory('All');
+            scrollToId('top-hero');
+            break;
+          case 'New Arrivals':
+            setSelectedCategory('All');
+            scrollToId('featured-collections');
+            break;
+          case 'Collections':
+            setSelectedCategory('All');
+            scrollToId('collections-section');
+            break;
+          case 'Wedding Wear':
+            setSelectedCategory('Wedding Collections');
+            scrollToId('featured-collections');
+            break;
+          case 'Party Wear':
+            setSelectedCategory('Luxury Party Wear');
+            scrollToId('featured-collections');
+            break;
+          case 'Formal Wear':
+            setSelectedCategory('Traditional Formal Wear');
+            scrollToId('featured-collections');
+            break;
+          case 'About Us':
+            scrollToId('our-story');
+            break;
+          case 'Contact':
+            scrollToId('contact-section');
+            break;
+          default:
+            scrollToId('top-hero');
+        }
+      };
+
+      const categories = useMemo(() => {
+        const unique = Array.from(new Set(products.map((p) => p.category)));
+        return ['All', ...unique];
+      }, [products]);
+
+      const filteredProducts = useMemo(() => {
+        return products.filter((item) => {
+          const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesQuery =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.fabric.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+      }, [products, selectedCategory, searchQuery]);
+
+      const searchResults = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return products;
+        return products.filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.occasion.toLowerCase().includes(q) ||
+            p.fabric.toLowerCase().includes(q)
+        );
+      }, [products, searchQuery]);
+
+      const toggleWishlist = (productId) => {
+        setWishlist((prev) => {
+          const exists = prev.includes(productId);
+          const next = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+          showToast(exists ? 'Removed from Wishlist' : 'Saved to Wishlist');
+          return next;
+        });
+      };
+
+      const addToCart = (productId, size = 'M') => {
+        setCart((prev) => {
+          const idx = prev.findIndex((i) => i.productId === productId && i.size === size);
+          if (idx > -1) {
+            const copy = [...prev];
+            copy[idx] = { ...copy[idx], qty: copy[idx].qty + 1 };
+            return copy;
+          }
+          return [...prev, { productId, size, qty: 1 }];
+        });
+        showToast('Added to Shopping Bag');
+      };
+
+      const updateCartQty = (index, delta) => {
+        setCart((prev) =>
+          prev
+            .map((item, i) => (i === index ? { ...item, qty: item.qty + delta } : item))
+            .filter((item) => item.qty > 0)
+        );
+      };
+
+      const removeCartItem = (index) => {
+        setCart((prev) => prev.filter((_, i) => i !== index));
+      };
+
+      const totalBagCount = useMemo(
+        () => cart.reduce((sum, item) => sum + item.qty, 0),
+        [cart]
+      );
+
+      const subtotalPKR = useMemo(() => {
+        return cart.reduce((sum, item) => {
+          const prod = products.find((p) => p.id === item.productId);
+          return sum + (prod ? prod.pricePKR * item.qty : 0);
+        }, 0);
+      }, [cart, products]);
+
+      const openProductDetail = (product) => {
+        setActiveProductModal(product);
+        setModalSize(product.sizes?.[0] || 'M');
+      };
+
+      const handleApplyVideoLink = (e) => {
+        e.preventDefault();
+        const cleaned = videoUrlInput.trim();
+        setActiveVideoUrl(cleaned);
+        if (cleaned) {
+          showToast('Video link applied across all boutique articles.');
+        } else {
+          showToast('Video link cleared.');
+        }
+      };
+
+      const embeddedVideo = useMemo(() => getEmbedVideoUrl(activeVideoUrl), [activeVideoUrl]);
+
+      const handleWhatsAppClick = () => {
+        const digitsOnly = (whatsappNumber || contactPhone).replace(/\D/g, '');
+        if (!digitsOnly) {
+          showToast('Add a WhatsApp number in the Contact section to launch direct chat.');
+          scrollToId('contact-section');
+          return;
+        }
+        const text = encodeURIComponent(
+          'Assalam-o-Alaikum Nasir Zari Corner, I would like to inquire about your collections.'
+        );
+        window.open(`https://wa.me/${digitsOnly}?text=${text}`, '_blank', 'noopener,noreferrer');
+      };
+
+      const handleContactSubmit = (e) => {
+        e.preventDefault();
+        const errs = {};
+        if (!contactForm.name.trim()) errs.name = 'Please enter your name.';
+        if (!contactForm.emailOrPhone.trim()) {
+          errs.emailOrPhone = 'Please enter your email or phone number.';
+        }
+        if (!contactForm.message.trim() || contactForm.message.trim().length < 8) {
+          errs.message = 'Please enter a brief message (at least 8 characters).';
+        }
+        setContactErrors(errs);
+        if (Object.keys(errs).length === 0) {
+          setContactSubmitted(true);
+          showToast('Your inquiry has been prepared for Nasir Zari Corner.');
+          setContactForm({
+            name: '',
+            emailOrPhone: '',
+            subject: 'Collection Inquiry',
+            message: ''
+          });
+        }
+      };
+
+      const handleNewsletterSubmit = (e) => {
+        e.preventDefault();
+        const trimmed = newsletterEmail.trim();
+        if (!trimmed || !trimmed.includes('@')) {
+          setNewsletterStatus('Please enter a valid email address.');
+          return;
+        }
+        setNewsletterStatus('Subscribed to Nasir Zari Corner collection updates.');
+        setNewsletterEmail('');
+        showToast('Subscribed to Nasir Zari Corner updates.');
+      };
+
+      const navItems = [
+        'Home',
+        'New Arrivals',
+        'Collections',
+        'Wedding Wear',
+        'Party Wear',
+        'Formal Wear',
+        'About Us',
+        'Contact'
+      ];
+
+      const renderOwnerPortrait = (
+        className = '',
+        alt = 'Owner of Nasir Zari Corner in blue kurta'
+      ) => {
+        if (!ownerPhotoUrl) {
+          return (
+            <div className="w-full h-full flex flex-col items-center justify-center bg-[#E8DCCB] text-[#33251D] p-6 text-center">
+              <p className="font-serif text-lg">Owner Portrait</p>
+              <p className="text-xs text-[#33251D]/75 mt-1">
+                Place {DROPPED_IN_ASSETS.ownerCutoutPng} next to index.html or click Drop-In Photo.
+              </p>
+            </div>
+          );
+        }
+
+        return (
+          <img
+            src={ownerPhotoUrl}
+            alt={alt}
+            onError={handleOwnerImageError}
+            className={className}
+          />
+        );
+      };
+
+      return (
+        <div
+          id="top-hero"
+          className="min-h-screen bg-[#F7F2EA] text-[#100D0B] selection:bg-[#C6A46A] selection:text-[#100D0B] overflow-x-clip"
+        >
+          {/* Top Announcement Strip */}
+          <div className="bg-[#100D0B] text-[#E8DCCB] border-b border-[#C6A46A]/25 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase py-2.5 px-3 sm:px-4 text-center">
+            <span className="text-[#C6A46A] font-medium">NASIR ZARI CORNER</span>
+            <span className="mx-2 text-[#C6A46A]/50">•</span>
+            <span>Karachi Bazaar-e-Faisal, Karachi, Pakistan</span>
+            <span className="hidden xl:inline mx-2.5 text-[#C6A46A]/50">•</span>
+            <span className="hidden xl:inline text-[#C6A46A]">
+              Where Tradition Meets Timeless Elegance
+            </span>
+          </div>
+
+          {/* Sticky Navigation Header */}
+          <header className="sticky top-0 z-40 bg-[#100D0B]/95 backdrop-blur-md text-[#F7F2EA] border-b border-[#C6A46A]/25">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    aria-label="Toggle Navigation Menu"
+                    className="lg:hidden p-2 text-[#E8DCCB] hover:text-[#C6A46A] transition-colors shrink-0"
+                  >
+                    {mobileMenuOpen ? (
+                      <CloseIcon className="w-5 h-5" />
+                    ) : (
+                      <MenuIcon className="w-5 h-5" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('Home')}
+                    className="text-left group focus:outline-none min-w-0"
+                  >
+                    <div className="font-serif text-base sm:text-xl md:text-2xl tracking-[0.12em] sm:tracking-[0.14em] text-[#F7F2EA] group-hover:text-[#C6A46A] transition-colors truncate">
+                      NASIR ZARI CORNER
+                    </div>
+                    <div className="text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#C6A46A] truncate">
+                      Where Tradition Meets Timeless Elegance
+                    </div>
+                  </button>
+                </div>
+
+                <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+                  {navItems.map((item) => {
+                    const isActive = activeNav === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => handleNavClick(item)}
+                        className={`text-xs uppercase tracking-[0.14em] whitespace-nowrap py-1 border-b transition-colors ${
+                          isActive
+                            ? 'text-[#C6A46A] border-[#C6A46A]'
+                            : 'text-[#E8DCCB]/85 border-transparent hover:text-[#C6A46A]'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setPortfolioOpen(true)}
+                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 border border-[#C6A46A]/40 hover:border-[#C6A46A] text-[#C6A46A] text-[10px] md:text-[11px] uppercase tracking-[0.16em] transition-colors whitespace-nowrap"
+                  >
+                    <BriefcaseIcon className="w-3.5 h-3.5" />
+                    <span>Portfolio</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(true)}
+                    aria-label="Search Collections"
+                    className="p-2 text-[#E8DCCB] hover:text-[#C6A46A] transition-colors"
+                  >
+                    <SearchIcon className="w-5 h-5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setWishlistOpen(true)}
+                    aria-label="Open Wishlist"
+                    className="relative p-2 text-[#E8DCCB] hover:text-[#C6A46A] transition-colors"
+                  >
+                    <HeartIcon className="w-5 h-5" />
+                    {wishlist.length > 0 && (
+                      <span className="absolute -top-0.5 -right-0.5 bg-[#C6A46A] text-[#100D0B] text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">
+                        {wishlist.length}
+                      </span>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setCartOpen(true)}
+                    aria-label="Open Shopping Bag"
+                    className="relative p-2 text-[#E8DCCB] hover:text-[#C6A46A] transition-colors"
+                  >
+                    <BagIcon className="w-5 h-5" />
+                    {totalBagCount > 0 && (
+                      <span className="absolute -top-0.5 -right-0.5 bg-[#C6A46A] text-[#100D0B] text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">
+                        {totalBagCount}
+                      </span>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="lg:hidden bg-[#17120F] border-t border-[#C6A46A]/20 px-4 py-4 space-y-1">
+                {navItems.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => handleNavClick(item)}
+                    className={`block w-full text-left px-3 py-2.5 text-xs uppercase tracking-[0.18em] transition-colors ${
+                      activeNav === item
+                        ? 'text-[#C6A46A] bg-[#100D0B]'
+                        : 'text-[#E8DCCB] hover:text-[#C6A46A]'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setPortfolioOpen(true);
+                  }}
+                  className="mt-2 w-full text-left px-3 py-2.5 text-xs uppercase tracking-[0.18em] text-[#C6A46A] border border-[#C6A46A]/35 flex items-center justify-between"
+                >
+                  <span>Owner Portfolio</span>
+                  <ArrowUpRightIcon className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </header>
+
+          {/* Hero Section */}
+          <section className="relative min-h-[82vh] lg:min-h-[88vh] flex items-center bg-[#100D0B] text-[#F7F2EA] overflow-hidden">
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  'radial-gradient(circle at 20% 25%, rgba(198,164,106,0.28), transparent 45%), radial-gradient(circle at 82% 70%, rgba(198,164,106,0.16), transparent 50%)'
+              }}
+            />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-[#C6A46A]/45 bg-[#191411]/80 text-[#C6A46A] text-[11px] tracking-[0.22em] uppercase">
+                    <SparklesIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>NASIR ZARI CORNER • KARACHI BAZAAR-E-FAISAL</span>
+                  </div>
+
+                  <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.08] tracking-tight text-[#F7F2EA]">
+                    Elegance Woven Into{' '}
+                    <span className="text-[#C6A46A] italic font-normal">Every Thread</span>
+                  </h1>
+
+                  <p className="text-[#E8DCCB]/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    Discover the timeless beauty of handcrafted Pakistani fashion, where traditional
+                    artistry meets modern elegance.
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('Collections')}
+                      className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#C6A46A] hover:bg-[#d4b47c] text-[#100D0B] text-xs font-semibold tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2"
+                    >
+                      <span>Explore Collection</span>
+                      <ChevronRightIcon className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('About Us')}
+                      className="px-6 sm:px-8 py-3.5 sm:py-4 border border-[#C6A46A]/60 hover:bg-[#F7F2EA]/10 text-[#F7F2EA] text-xs font-medium tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2"
+                    >
+                      <span>Discover Our Story</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setPortfolioOpen(true)}
+                      className="px-6 sm:px-7 py-3.5 sm:py-4 bg-[#191411] hover:bg-[#C6A46A] text-[#C6A46A] hover:text-[#100D0B] border border-[#C6A46A]/45 text-xs font-medium tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2"
+                    >
+                      <BriefcaseIcon className="w-4 h-4" />
+                      <span>Owner Portfolio</span>
+                    </button>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#C6A46A]/20 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs">
+                    <div>
+                      <div className="text-[#C6A46A] uppercase tracking-[0.16em] text-[10px]">
+                        Location
+                      </div>
+                      <div className="text-[#E8DCCB] mt-0.5">
+                        Karachi Bazaar-e-Faisal, Karachi, Pakistan
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[#C6A46A] uppercase tracking-[0.16em] text-[10px]">
+                        Specialty
+                      </div>
+                      <div className="text-[#E8DCCB] mt-0.5">
+                        Handmade Zari, Embroidery &amp; Boutique Wear
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[#C6A46A] uppercase tracking-[0.16em] text-[10px]">
+                        Proprietor
+                      </div>
+                      <div className="text-[#E8DCCB] mt-0.5">
+                        Owner of Nasir Zari Corner
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <div className="relative bg-[#F7F2EA] text-[#100D0B] border border-[#C6A46A]/60 p-3 sm:p-4 shadow-2xl max-w-md mx-auto lg:ml-auto">
+                    <div className="aspect-[3/4] w-full overflow-hidden bg-[#E8DCCB] border border-[#C6A46A]/30">
+                      {renderOwnerPortrait(
+                        `w-full h-full ${
+                          !customOwnerPhotoUrl && ownerCandidateIndex < 2
+                            ? 'object-cover object-[center_14%] scale-[1.08]'
+                            : 'object-cover object-top'
+                        }`,
+                        'Shop owner of Nasir Zari Corner in blue kurta'
+                      )}
+                    </div>
+                    <div className="pt-3.5 pb-1 px-1 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[0.2em] text-[#8B6B38] font-semibold">
+                          Shop Owner • Blue Kurta Portrait
+                        </div>
+                        <div className="font-serif text-lg text-[#100D0B]">
+                          Nasir Zari Corner
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setPortfolioOpen(true)}
+                        className="px-3.5 py-2 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-[11px] uppercase tracking-[0.16em] transition-colors shrink-0"
+                      >
+                        Portfolio
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Shop by Occasion */}
+          <section id="collections-section" className="py-16 sm:py-20 lg:py-24 bg-[#F7F2EA]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.24em] text-[#8B6B38] font-semibold">
+                    Curated Occasions
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#100D0B] mt-1">
+                    Shop by Occasion
+                  </h2>
+                </div>
+                <p className="text-sm text-[#33251D]/80 max-w-md">
+                  Explore dedicated boutique edits tailored for weddings, festive gatherings, formal
+                  evenings, and intricate zari craftsmanship.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                {OCCASIONS.map((occ) => (
+                  <div
+                    key={occ.id}
+                    className={`group relative bg-gradient-to-br ${occ.accent} text-[#F7F2EA] border border-[#C6A46A]/35 p-6 sm:p-7 flex flex-col justify-between min-h-[220px] transition-all hover:border-[#C6A46A]`}
+                  >
+                    <div>
+                      <span className="inline-block text-[10px] uppercase tracking-[0.22em] text-[#C6A46A] border border-[#C6A46A]/40 px-2.5 py-1">
+                        {occ.badge}
+                      </span>
+                      <h3 className="font-serif text-2xl text-[#F7F2EA] mt-4 group-hover:text-[#C6A46A] transition-colors">
+                        {occ.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#E8DCCB]/80 mt-2 leading-relaxed">
+                        {occ.tagline}
+                      </p>
+                    </div>
+
+                    <div className="pt-6">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory(occ.categoryKey);
+                          scrollToId('featured-collections');
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#C6A46A] hover:text-[#F7F2EA] transition-colors font-medium"
+                      >
+                        <span>Explore Collection</span>
+                        <ArrowUpRightIcon className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Featured Collections */}
+          <section
+            id="featured-collections"
+            className="py-16 sm:py-20 lg:py-24 bg-[#E8DCCB]/55 border-y border-[#C6A46A]/25"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.24em] text-[#8B6B38] font-semibold">
+                    Boutique Showcase
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#100D0B] mt-1">
+                    Featured Collections
+                  </h2>
+                  <p className="text-xs text-[#33251D]/75 mt-2">
+                    Sample boutique items and PKR prices are displayed as demo content until final shop
+                    inventory is entered.
+                  </p>
+                </div>
+
+                <div className="w-full lg:w-80">
+                  <div className="relative">
+                    <SearchIcon className="w-4 h-4 text-[#33251D]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Filter by dress, zari, fabric..."
+                      className="w-full pl-10 pr-4 py-2.5 bg-[#F7F2EA] border border-[#C6A46A]/45 text-sm text-[#100D0B] placeholder:text-[#33251D]/50 focus:outline-none focus:border-[#100D0B]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8">
+                {categories.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`px-4 py-2 text-xs uppercase tracking-[0.16em] whitespace-nowrap border transition-colors ${
+                        active
+                          ? 'bg-[#100D0B] text-[#C6A46A] border-[#100D0B] font-semibold'
+                          : 'bg-[#F7F2EA] text-[#33251D] border-[#C6A46A]/40 hover:border-[#100D0B]'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {filteredProducts.length === 0 ? (
+                <div className="bg-[#F7F2EA] border border-[#C6A46A]/35 p-10 text-center">
+                  <p className="font-serif text-xl text-[#100D0B]">
+                    No matching collection items found.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory('All');
+                      setSearchQuery('');
+                    }}
+                    className="mt-4 px-5 py-2.5 bg-[#100D0B] text-[#C6A46A] text-xs uppercase tracking-[0.18em]"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredProducts.map((product) => {
+                    const isWishlisted = wishlist.includes(product.id);
+                    return (
+                      <article
+                        key={product.id}
+                        className="bg-[#F7F2EA] border border-[#C6A46A]/40 flex flex-col justify-between transition-all hover:border-[#100D0B]"
+                      >
+                        <div className="p-6 bg-[#17120F] text-[#F7F2EA] border-b border-[#C6A46A]/25">
+                          <div className="flex items-center justify-between gap-2 mb-4">
+                            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C6A46A] border border-[#C6A46A]/35 px-2.5 py-1">
+                              {product.tag}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => toggleWishlist(product.id)}
+                              aria-label={`Wishlist ${product.name}`}
+                              className="p-1.5 text-[#E8DCCB] hover:text-[#C6A46A] transition-colors"
+                            >
+                              <HeartIcon className="w-4 h-4" filled={isWishlisted} />
+                            </button>
+                          </div>
+
+                          <div className="text-[11px] uppercase tracking-[0.18em] text-[#E8DCCB]/70">
+                            {product.category}
+                          </div>
+                          <h3 className="font-serif text-xl sm:text-2xl text-[#F7F2EA] mt-1">
+                            {product.name}
+                          </h3>
+                          <p className="text-xs text-[#C6A46A] mt-2">{product.fabric}</p>
+                        </div>
+
+                        <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                          <p className="text-xs sm:text-sm text-[#33251D]/85 leading-relaxed">
+                            {product.craftNote}
+                          </p>
+
+                          <div>
+                            <div className="font-serif text-xl text-[#100D0B] mb-3.5">
+                              {formatPKR(product.pricePKR)}
+                            </div>
+                            <div className="grid grid-cols-2 gap-2.5">
+                              <button
+                                type="button"
+                                onClick={() => openProductDetail(product)}
+                                className="px-3 py-2.5 border border-[#100D0B] text-[#100D0B] hover:bg-[#100D0B] hover:text-[#F7F2EA] text-xs uppercase tracking-[0.15em] transition-colors flex items-center justify-center gap-1.5"
+                              >
+                                <EyeIcon className="w-3.5 h-3.5" />
+                                <span>View Details</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => addToCart(product.id, product.sizes?.[0] || 'M')}
+                                className="px-3 py-2.5 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-xs uppercase tracking-[0.15em] font-medium transition-colors"
+                              >
+                                Add to Bag
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Meet the Owner & Our Story */}
+          <section id="our-story" className="py-16 sm:py-20 lg:py-24 bg-[#100D0B] text-[#F7F2EA]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="lg:col-span-5">
+                  <div className="bg-[#F7F2EA] text-[#100D0B] border border-[#C6A46A] p-4 max-w-md mx-auto">
+                    <div className="aspect-[3/4] w-full overflow-hidden bg-[#E8DCCB] border border-[#C6A46A]/35">
+                      {renderOwnerPortrait(
+                        `w-full h-full ${
+                          !customOwnerPhotoUrl && ownerCandidateIndex < 2
+                            ? 'object-cover object-[center_14%] scale-[1.08]'
+                            : 'object-cover object-top'
+                        }`,
+                        'Owner of Nasir Zari Corner wearing blue kurta'
+                      )}
+                    </div>
+                    <div className="pt-3.5 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[0.2em] text-[#8B6B38] font-semibold">
+                          Proprietor • Nasir Zari Corner
+                        </div>
+                        <div className="font-serif text-lg text-[#100D0B]">
+                          Karachi Bazaar-e-Faisal
+                        </div>
+                      </div>
+                      <label className="px-3 py-1.5 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-[10px] uppercase tracking-[0.16em] cursor-pointer inline-flex items-center gap-1.5">
+                        <UploadIcon className="w-3.5 h-3.5" />
+                        <span>Drop-In Photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleDirectAssetUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="text-xs uppercase tracking-[0.24em] text-[#C6A46A] font-semibold">
+                    Meet the Owner &amp; Our Story
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F7F2EA] leading-tight">
+                    Crafting Elegance, Preserving Tradition
+                  </h2>
+                  <p className="text-[#E8DCCB]/90 text-base sm:text-lg leading-relaxed">
+                    At Nasir Zari Corner, we celebrate the beauty of traditional Pakistani
+                    craftsmanship. Our passion is bringing beautiful handmade designs, intricate
+                    embroidery, and timeless fashion to every occasion.
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    {OWNER_PORTFOLIO_HIGHLIGHTS.map((item) => (
+                      <div
+                        key={item.title}
+                        className="bg-[#191411] border border-[#C6A46A]/30 p-4 space-y-1.5"
+                      >
+                        <h3 className="font-serif text-base text-[#C6A46A]">{item.title}</h3>
+                        <p className="text-xs text-[#E8DCCB]/80 leading-relaxed">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setPortfolioOpen(true)}
+                      className="px-6 py-3.5 bg-[#C6A46A] hover:bg-[#d4b47c] text-[#100D0B] text-xs font-semibold uppercase tracking-[0.18em] transition-colors inline-flex items-center justify-center gap-2"
+                    >
+                      <BriefcaseIcon className="w-4 h-4" />
+                      <span>Open Owner Portfolio</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('Contact')}
+                      className="px-6 py-3.5 border border-[#C6A46A]/55 hover:bg-[#F7F2EA]/10 text-[#F7F2EA] text-xs uppercase tracking-[0.18em] transition-colors"
+                    >
+                      Visit Boutique in Karachi
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Why Choose Nasir Zari Corner */}
+          <section className="py-16 sm:py-20 bg-[#F7F2EA]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-2xl mx-auto mb-12">
+                <div className="text-xs uppercase tracking-[0.24em] text-[#8B6B38] font-semibold">
+                  The Boutique Standard
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#100D0B] mt-1">
+                  Why Choose Nasir Zari Corner?
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {WHY_CHOOSE_ITEMS.map((item) => {
+                  const IconComponent = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="bg-[#E8DCCB]/45 border border-[#C6A46A]/40 p-6 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="w-10 h-10 bg-[#100D0B] text-[#C6A46A] flex items-center justify-center mb-4">
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        <h3 className="font-serif text-xl text-[#100D0B]">{item.title}</h3>
+                        <p className="text-xs sm:text-sm text-[#33251D]/85 mt-2 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* Video Showcase Articles */}
+          <section className="py-16 sm:py-20 bg-[#E8DCCB]/65 border-t border-[#C6A46A]/25">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.24em] text-[#8B6B38] font-semibold">
+                    Video Showcase &amp; Social Gallery
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[#100D0B] mt-1">
+                    Boutique Video Articles
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#33251D]/80 mt-1.5 max-w-xl">
+                    Paste a video link below to display it across every article card below. Each
+                    article displays its own heading as its description.
+                  </p>
+                </div>
+
+                <form
+                  onSubmit={handleApplyVideoLink}
+                  className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto lg:min-w-[420px]"
+                >
+                  <input
+                    type="url"
+                    value={videoUrlInput}
+                    onChange={(e) => setVideoUrlInput(e.target.value)}
+                    placeholder="Paste video URL (YouTube, Vimeo, MP4, Facebook)..."
+                    className="flex-1 px-4 py-2.5 bg-[#F7F2EA] border border-[#C6A46A]/50 text-sm text-[#100D0B] placeholder:text-[#33251D]/50 focus:outline-none focus:border-[#100D0B]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-xs uppercase tracking-[0.18em] font-medium transition-colors whitespace-nowrap"
+                  >
+                    Apply to All
+                  </button>
+                </form>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {VIDEO_ARTICLES.map((article) => (
+                  <div
+                    key={article.id}
+                    className="bg-[#100D0B] text-[#F7F2EA] border border-[#C6A46A]/35 flex flex-col justify-between"
+                  >
+                    <div className="aspect-video w-full bg-[#191411] border-b border-[#C6A46A]/25 relative overflow-hidden">
+                      {embeddedVideo ? (
+                        embeddedVideo.type === 'video' ? (
+                          <video
+                            src={embeddedVideo.src}
+                            controls
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <iframe
+                            src={embeddedVideo.src}
+                            title={article.heading}
+                            className="w-full h-full border-0"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            allowFullScreen
+                          />
+                        )
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-5 text-center">
+                          <div className="w-11 h-11 rounded-full border border-[#C6A46A]/60 text-[#C6A46A] flex items-center justify-center mb-2.5">
+                            <PlayIcon className="w-4 h-4 ml-0.5" />
+                          </div>
+                          <div className="text-[11px] uppercase tracking-[0.18em] text-[#C6A46A]">
+                            {article.collectionLabel}
+                          </div>
+                          <div className="text-xs text-[#E8DCCB]/70 mt-1">
+                            Paste a video URL above to play in this article
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-5 space-y-2">
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-[#C6A46A]">
+                        {article.collectionLabel}
+                      </div>
+                      <h3 className="font-serif text-lg text-[#F7F2EA] leading-snug">
+                        {article.heading}
+                      </h3>
+                      <p className="text-xs text-[#E8DCCB]/85 leading-relaxed pt-1">
+                        {article.heading}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-10 bg-[#100D0B] text-[#F7F2EA] border border-[#C6A46A]/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <div className="font-serif text-xl">Follow Nasir Zari Corner</div>
+                  <div className="text-xs text-[#E8DCCB]/80">
+                    Discover seasonal drops, zari highlights, and boutique updates.
+                  </div>
+                </div>
+                <a
+                  href={FACEBOOK_REFERENCE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 border border-[#C6A46A]/50 hover:border-[#C6A46A] text-[#C6A46A] text-xs uppercase tracking-[0.16em] inline-flex items-center gap-1.5"
+                >
+                  <span>Reference Facebook Page</span>
+                  <ExternalLinkIcon className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Contact Section */}
+          <section id="contact-section" className="py-16 sm:py-20 lg:py-24 bg-[#F7F2EA]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="mb-10">
+                <div className="text-xs uppercase tracking-[0.24em] text-[#8B6B38] font-semibold">
+                  Boutique Concierge
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#100D0B] mt-1">
+                  Contact Nasir Zari Corner
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="bg-[#100D0B] text-[#F7F2EA] border border-[#C6A46A]/40 p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-serif text-2xl text-[#C6A46A]">Nasir Zari Corner</h3>
+                      <button
+                        type="button"
+                        onClick={() => setEditingContactInfo(!editingContactInfo)}
+                        className="text-[11px] uppercase tracking-[0.16em] text-[#E8DCCB] hover:text-[#C6A46A] underline"
+                      >
+                        {editingContactInfo ? 'Done' : 'Edit Contact'}
+                      </button>
+                    </div>
+
+                    <div className="flex items-start gap-3 text-sm text-[#E8DCCB]">
+                      <MapPinIcon className="w-4 h-4 text-[#C6A46A] mt-1 shrink-0" />
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[0.18em] text-[#C6A46A]">
+                          Boutique Location
+                        </div>
+                        <div>Karachi Bazaar-e-Faisal, Karachi, Pakistan</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 text-sm text-[#E8DCCB]">
+                      <PhoneIcon className="w-4 h-4 text-[#C6A46A] mt-1 shrink-0" />
+                      <div className="flex-1">
+                        <div className="text-[10px] uppercase tracking-[0.18em] text-[#C6A46A]">
+                          Phone / WhatsApp
+                        </div>
+                        {editingContactInfo ? (
+                          <div className="space-y-2 mt-1">
+                            <input
+                              type="text"
+                              value={contactPhone}
+                              onChange={(e) => setContactPhone(e.target.value)}
+                              placeholder="Enter verified phone number"
+                              className="w-full px-3 py-1.5 bg-[#191411] border border-[#C6A46A]/40 text-xs text-[#F7F2EA]"
+                            />
+                            <input
+                              type="text"
+                              value={whatsappNumber}
+                              onChange={(e) => setWhatsappNumber(e.target.value)}
+                              placeholder="Enter WhatsApp number (with country code)"
+                              className="w-full px-3 py-1.5 bg-[#191411] border border-[#C6A46A]/40 text-xs text-[#F7F2EA]"
+                            />
+                          </div>
+                        ) : (
+                          <div>
+                            {contactPhone || whatsappNumber || 'Not yet added — click Edit Contact'}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 text-sm text-[#E8DCCB]">
+                      <MailIcon className="w-4 h-4 text-[#C6A46A] mt-1 shrink-0" />
+                      <div className="flex-1">
+                        <div className="text-[10px] uppercase tracking-[0.18em] text-[#C6A46A]">
+                          Email Address
+                        </div>
+                        {editingContactInfo ? (
+                          <input
+                            type="email"
+                            value={contactEmail}
+                            onChange={(e) => setContactEmail(e.target.value)}
+                            placeholder="Enter verified email address"
+                            className="w-full mt-1 px-3 py-1.5 bg-[#191411] border border-[#C6A46A]/40 text-xs text-[#F7F2EA]"
+                          />
+                        ) : (
+                          <div>{contactEmail || 'Not yet added — click Edit Contact'}</div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                      <button
+                        type="button"
+                        onClick={handleWhatsAppClick}
+                        className="flex-1 px-4 py-3 bg-[#C6A46A] hover:bg-[#d4b47c] text-[#100D0B] text-xs font-semibold uppercase tracking-[0.18em] transition-colors inline-flex items-center justify-center gap-2"
+                      >
+                        <MessageIcon className="w-4 h-4" />
+                        <span>WhatsApp Concierge</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPortfolioOpen(true)}
+                        className="px-4 py-3 border border-[#C6A46A]/50 hover:border-[#C6A46A] text-[#C6A46A] text-xs uppercase tracking-[0.18em] transition-colors"
+                      >
+                        Owner Portfolio
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="bg-[#E8DCCB] border border-[#C6A46A]/45 p-5">
+                    <div className="text-[10px] uppercase tracking-[0.2em] text-[#8B6B38] font-semibold">
+                      Map Location
+                    </div>
+                    <div className="font-serif text-xl text-[#100D0B] mt-1">
+                      Karachi Bazaar-e-Faisal, Karachi, Pakistan
+                    </div>
+                    <p className="text-xs text-[#33251D]/80 mt-1.5">
+                      Editable map location placeholder for Nasir Zari Corner in Karachi Bazaar-e-Faisal.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 bg-[#E8DCCB]/55 border border-[#C6A46A]/40 p-6 sm:p-8">
+                  <h3 className="font-serif text-2xl text-[#100D0B] mb-4">Send an Inquiry</h3>
+
+                  {contactSubmitted && (
+                    <div className="mb-5 p-4 bg-[#100D0B] text-[#F7F2EA] border border-[#C6A46A] flex items-center gap-2.5 text-xs">
+                      <CheckIcon className="w-4 h-4 text-[#C6A46A] shrink-0" />
+                      <span>
+                        Thank you. Your inquiry has been recorded for Nasir Zari Corner.
+                      </span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleContactSubmit} className="space-y-4" noValidate>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs uppercase tracking-[0.14em] text-[#33251D] mb-1.5">
+                          Your Name *
+                        </label>
+                        <input
+                          type="text"
+                          value={contactForm.name}
+                          onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                          className="w-full px-4 py-2.5 bg-[#F7F2EA] border border-[#C6A46A]/50 text-sm text-[#100D0B] focus:outline-none focus:border-[#100D0B]"
+                        />
+                        {contactErrors.name && (
+                          <p className="text-xs text-red-700 mt-1">{contactErrors.name}</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-xs uppercase tracking-[0.14em] text-[#33251D] mb-1.5">
+                          Email or Phone *
+                        </label>
+                        <input
+                          type="text"
+                          value={contactForm.emailOrPhone}
+                          onChange={(e) =>
+                            setContactForm({ ...contactForm, emailOrPhone: e.target.value })
+                          }
+                          className="w-full px-4 py-2.5 bg-[#F7F2EA] border border-[#C6A46A]/50 text-sm text-[#100D0B] focus:outline-none focus:border-[#100D0B]"
+                        />
+                        {contactErrors.emailOrPhone && (
+                          <p className="text-xs text-red-700 mt-1">{contactErrors.emailOrPhone}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-[0.14em] text-[#33251D] mb-1.5">
+                        Topic
+                      </label>
+                      <select
+                        value={contactForm.subject}
+                        onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
+                        className="w-full px-4 py-2.5 bg-[#F7F2EA] border border-[#C6A46A]/50 text-sm text-[#100D0B] focus:outline-none focus:border-[#100D0B]"
+                      >
+                        <option value="Collection Inquiry">Collection Inquiry</option>
+                        <option value="Handmade Zari & Embroidery">
+                          Handmade Zari &amp; Embroidery
+                        </option>
+                        <option value="Wedding & Festive Orders">Wedding &amp; Festive Orders</option>
+                        <option value="Boutique Visit">Boutique Visit</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-[0.14em] text-[#33251D] mb-1.5">
+                        Message *
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={contactForm.message}
+                        onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                        className="w-full px-4 py-2.5 bg-[#F7F2EA] border border-[#C6A46A]/50 text-sm text-[#100D0B] focus:outline-none focus:border-[#100D0B]"
+                      />
+                      {contactErrors.message && (
+                        <p className="text-xs text-red-700 mt-1">{contactErrors.message}</p>
+                      )}
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="px-7 py-3.5 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+                    >
+                      Submit Message
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="bg-[#100D0B] text-[#F7F2EA] border-t border-[#C6A46A]/30 pt-14 pb-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-[#C6A46A]/20">
+                <div className="lg:col-span-4 space-y-3">
+                  <div className="font-serif text-2xl tracking-[0.12em] text-[#F7F2EA]">
+                    NASIR ZARI CORNER
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.22em] text-[#C6A46A]">
+                    Where Tradition Meets Timeless Elegance
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#E8DCCB]/80 leading-relaxed">
+                    Ladies handmade boutique in Karachi Bazaar-e-Faisal, Karachi, Pakistan, offering
+                    traditional Pakistani embroidery, zari work, party wear, wedding wear, and fine
+                    fabrics.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-2 space-y-2.5">
+                  <div className="text-xs uppercase tracking-[0.2em] text-[#C6A46A] font-semibold">
+                    Navigation
+                  </div>
+                  {navItems.slice(0, 6).map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => handleNavClick(item)}
+                      className="block text-xs text-[#E8DCCB]/80 hover:text-[#C6A46A] text-left"
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="lg:col-span-3 space-y-2.5">
+                  <div className="text-xs uppercase tracking-[0.2em] text-[#C6A46A] font-semibold">
+                    Collections
+                  </div>
+                  {categories
+                    .filter((c) => c !== 'All')
+                    .map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory(cat);
+                          scrollToId('featured-collections');
+                        }}
+                        className="block text-xs text-[#E8DCCB]/80 hover:text-[#C6A46A] text-left"
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                </div>
+
+                <div className="lg:col-span-3 space-y-3">
+                  <div className="text-xs uppercase tracking-[0.2em] text-[#C6A46A] font-semibold">
+                    Newsletter
+                  </div>
+                  <p className="text-xs text-[#E8DCCB]/80">
+                    Receive updates on new handmade zari and seasonal releases.
+                  </p>
+                  <form onSubmit={handleNewsletterSubmit} className="space-y-2">
+                    <input
+                      type="email"
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      placeholder="Your email address"
+                      className="w-full px-3.5 py-2 bg-[#191411] border border-[#C6A46A]/40 text-xs text-[#F7F2EA] placeholder:text-[#E8DCCB]/45 focus:outline-none focus:border-[#C6A46A]"
+                    />
+                    <button
+                      type="submit"
+                      className="w-full py-2.5 bg-[#C6A46A] hover:bg-[#d4b47c] text-[#100D0B] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+                    >
+                      Subscribe
+                    </button>
+                  </form>
+                  {newsletterStatus && (
+                    <p className="text-xs text-[#C6A46A]">{newsletterStatus}</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#E8DCCB]/70">
+                <div>© {new Date().getFullYear()} Nasir Zari Corner. All rights reserved.</div>
+                <div>Karachi Bazaar-e-Faisal, Karachi, Pakistan</div>
+              </div>
+            </div>
+          </footer>
+
+          {/* Owner Portfolio Modal */}
+          {portfolioOpen && (
+            <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+              <div className="bg-[#F7F2EA] text-[#100D0B] border border-[#C6A46A] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#C6A46A]/30">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-[#8B6B38] font-semibold">
+                      Proprietor Dossier
+                    </div>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-[#100D0B] mt-0.5">
+                      Nasir Zari Corner — Owner Portfolio
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPortfolioOpen(false)}
+                    aria-label="Close Owner Portfolio"
+                    className="p-2 text-[#100D0B] hover:text-[#8B6B38]"
+                  >
+                    <CloseIcon className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-6 items-start">
+                  <div className="md:col-span-5">
+                    <div className="aspect-[3/4] w-full bg-[#E8DCCB] border border-[#C6A46A]/45 overflow-hidden">
+                      {renderOwnerPortrait(
+                        `w-full h-full ${
+                          !customOwnerPhotoUrl && ownerCandidateIndex < 2
+                            ? 'object-cover object-[center_14%] scale-[1.08]'
+                            : 'object-cover object-top'
+                        }`,
+                        'Owner of Nasir Zari Corner in blue kurta'
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="md:col-span-7 space-y-4">
+                    <p className="text-sm text-[#33251D] leading-relaxed">
+                      Representing <strong>Nasir Zari Corner</strong> at{' '}
+                      <strong>Karachi Bazaar-e-Faisal, Karachi, Pakistan</strong>, dedicated to
+                      handmade ladies&apos; garments, traditional zari work, intricate embroidery, and
+                      timeless Pakistani craftsmanship.
+                    </p>
+
+                    <div className="space-y-3">
+                      {OWNER_PORTFOLIO_HIGHLIGHTS.map((h) => (
+                        <div
+                          key={h.title}
+                          className="p-3.5 bg-[#E8DCCB]/60 border border-[#C6A46A]/35"
+                        >
+                          <div className="font-serif text-base text-[#100D0B]">{h.title}</div>
+                          <div className="text-xs text-[#33251D]/85 mt-1 leading-relaxed">
+                            {h.detail}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-2 flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPortfolioOpen(false);
+                          handleNavClick('Contact');
+                        }}
+                        className="px-5 py-2.5 bg-[#100D0B] text-[#C6A46A] text-xs uppercase tracking-[0.18em]"
+                      >
+                        Contact Boutique
+                      </button>
+                      <a
+                        href={FACEBOOK_REFERENCE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-5 py-2.5 border border-[#100D0B] text-[#100D0B] text-xs uppercase tracking-[0.18em] inline-flex items-center gap-1.5"
+                      >
+                        <span>Facebook Reference</span>
+                        <ExternalLinkIcon className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Product Detail Modal */}
+          {activeProductModal && (
+            <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+              <div className="bg-[#F7F2EA] text-[#100D0B] border border-[#C6A46A] max-w-xl w-full p-6 sm:p-8 space-y-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-[#8B6B38]">
+                      {activeProductModal.category}
+                    </div>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-[#100D0B] mt-1">
+                      {activeProductModal.name}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveProductModal(null)}
+                    aria-label="Close Product Details"
+                    className="p-1.5 text-[#100D0B] hover:text-[#8B6B38]"
+                  >
+                    <CloseIcon className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="font-serif text-2xl text-[#100D0B]">
+                  {formatPKR(activeProductModal.pricePKR)}
+                </div>
+
+                <div className="text-xs text-[#33251D] space-y-1.5">
+                  <div>
+                    <strong>Fabric &amp; Work:</strong> {activeProductModal.fabric}
+                  </div>
+                  <div>
+                    <strong>Occasion:</strong> {activeProductModal.occasion}
+                  </div>
+                  <p className="pt-1 leading-relaxed">{activeProductModal.craftNote}</p>
+                </div>
+
+                <div>
+                  <div className="text-xs uppercase tracking-[0.16em] text-[#33251D] mb-2">
+                    Select Option
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {(activeProductModal.sizes || ['S', 'M', 'L', 'XL']).map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => setModalSize(sz)}
+                        className={`px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] border ${
+                          modalSize === sz
+                            ? 'bg-[#100D0B] text-[#C6A46A] border-[#100D0B]'
+                            : 'bg-transparent text-[#100D0B] border-[#C6A46A]/50'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(activeProductModal.id, modalSize);
+                      setActiveProductModal(null);
+                    }}
+                    className="flex-1 py-3 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-xs font-semibold uppercase tracking-[0.18em]"
+                  >
+                    Add to Shopping Bag
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(activeProductModal.id)}
+                    className="px-5 py-3 border border-[#100D0B] text-[#100D0B] text-xs uppercase tracking-[0.18em]"
+                  >
+                    {wishlist.includes(activeProductModal.id) ? 'Wishlisted' : 'Save to Wishlist'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Search Modal */}
+          {searchOpen && (
+            <div className="fixed inset-0 z-50 bg-black/75 flex items-start justify-center p-4 pt-16">
+              <div className="bg-[#F7F2EA] text-[#100D0B] border border-[#C6A46A] max-w-2xl w-full p-6 space-y-4">
+                <div className="flex items-center justify-between gap-3 border-b border-[#C6A46A]/30 pb-3">
+                  <div className="flex items-center gap-2.5 flex-1">
+                    <SearchIcon className="w-4 h-4 text-[#8B6B38]" />
+                    <input
+                      type="text"
+                      autoFocus
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search Nasir Zari Corner collections..."
+                      className="w-full bg-transparent text-sm text-[#100D0B] focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(false)}
+                    aria-label="Close Search"
+                    className="p-1.5 text-[#100D0B]"
+                  >
+                    <CloseIcon className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="max-h-80 overflow-y-auto divide-y divide-[#C6A46A]/25">
+                  {searchResults.map((item) => (
+                    <div
+                      key={item.id}
+                      className="py-3 flex items-center justify-between gap-4"
+                    >
+                      <div>
+                        <div className="font-serif text-base text-[#100D0B]">{item.name}</div>
+                        <div className="text-xs text-[#33251D]/75">
+                          {item.category} • {formatPKR(item.pricePKR)}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchOpen(false);
+                          openProductDetail(item);
+                        }}
+                        className="px-3.5 py-1.5 bg-[#100D0B] text-[#C6A46A] text-xs uppercase tracking-[0.15em]"
+                      >
+                        View
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Wishlist Drawer */}
+          {wishlistOpen && (
+            <div className="fixed inset-0 z-50 bg-black/75 flex justify-end">
+              <div className="bg-[#F7F2EA] text-[#100D0B] border-l border-[#C6A46A] w-full max-w-md h-full p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between pb-4 border-b border-[#C6A46A]/30">
+                    <h3 className="font-serif text-2xl">Wishlist ({wishlist.length})</h3>
+                    <button
+                      type="button"
+                      onClick={() => setWishlistOpen(false)}
+                      aria-label="Close Wishlist"
+                      className="p-1.5"
+                    >
+                      <CloseIcon className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="mt-4 space-y-3 max-h-[70vh] overflow-y-auto">
+                    {wishlist.length === 0 ? (
+                      <p className="text-sm text-[#33251D]/75 py-8 text-center">
+                        Your wishlist is currently empty.
+                      </p>
+                    ) : (
+                      wishlist.map((id) => {
+                        const prod = products.find((p) => p.id === id);
+                        if (!prod) return null;
+                        return (
+                          <div
+                            key={id}
+                            className="p-3.5 bg-[#E8DCCB]/60 border border-[#C6A46A]/35 flex items-center justify-between gap-3"
+                          >
+                            <div>
+                              <div className="font-serif text-base">{prod.name}</div>
+                              <div className="text-xs text-[#33251D]/80">
+                                {formatPKR(prod.pricePKR)}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  addToCart(prod.id, prod.sizes?.[0] || 'M');
+                                  setWishlistOpen(false);
+                                  setCartOpen(true);
+                                }}
+                                className="px-3 py-1.5 bg-[#100D0B] text-[#C6A46A] text-[11px] uppercase tracking-[0.14em]"
+                              >
+                                Move to Bag
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => toggleWishlist(prod.id)}
+                                aria-label="Remove from Wishlist"
+                                className="p-1.5 text-[#33251D] hover:text-red-700"
+                              >
+                                <TrashIcon className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setWishlistOpen(false)}
+                  className="w-full py-3 border border-[#100D0B] text-xs uppercase tracking-[0.18em]"
+                >
+                  Continue Browsing
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Shopping Bag Drawer */}
+          {cartOpen && (
+            <div className="fixed inset-0 z-50 bg-black/75 flex justify-end">
+              <div className="bg-[#F7F2EA] text-[#100D0B] border-l border-[#C6A46A] w-full max-w-md h-full p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between pb-4 border-b border-[#C6A46A]/30">
+                    <h3 className="font-serif text-2xl">Shopping Bag ({totalBagCount})</h3>
+                    <button
+                      type="button"
+                      onClick={() => setCartOpen(false)}
+                      aria-label="Close Shopping Bag"
+                      className="p-1.5"
+                    >
+                      <CloseIcon className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="mt-4 space-y-3 max-h-[62vh] overflow-y-auto">
+                    {cart.length === 0 ? (
+                      <p className="text-sm text-[#33251D]/75 py-8 text-center">
+                        Your shopping bag is empty.
+                      </p>
+                    ) : (
+                      cart.map((item, idx) => {
+                        const prod = products.find((p) => p.id === item.productId);
+                        if (!prod) return null;
+                        return (
+                          <div
+                            key={`${item.productId}-${item.size}`}
+                            className="p-3.5 bg-[#E8DCCB]/60 border border-[#C6A46A]/35 space-y-2.5"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <div className="font-serif text-base">{prod.name}</div>
+                                <div className="text-xs text-[#33251D]/75">
+                                  Option: {item.size} • {formatPKR(prod.pricePKR)}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeCartItem(idx)}
+                                aria-label="Remove item"
+                                className="p-1 text-[#33251D] hover:text-red-700"
+                              >
+                                <TrashIcon className="w-4 h-4" />
+                              </button>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <div className="inline-flex items-center border border-[#100D0B]">
+                                <button
+                                  type="button"
+                                  onClick={() => updateCartQty(idx, -1)}
+                                  aria-label="Decrease quantity"
+                                  className="p-1.5"
+                                >
+                                  <MinusIcon className="w-3.5 h-3.5" />
+                                </button>
+                                <span className="px-3 text-xs font-medium">{item.qty}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => updateCartQty(idx, 1)}
+                                  aria-label="Increase quantity"
+                                  className="p-1.5"
+                                >
+                                  <PlusIcon className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                              <div className="font-serif text-sm font-semibold">
+                                {formatPKR(prod.pricePKR * item.qty)}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#C6A46A]/35 space-y-3">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="uppercase tracking-[0.16em] text-xs">Demo Subtotal</span>
+                    <span className="font-serif text-xl">{formatPKR(subtotalPKR)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCartOpen(false);
+                      showToast('Demo bag summary ready — contact boutique to confirm order.');
+                    }}
+                    className="w-full py-3 bg-[#100D0B] hover:bg-[#33251D] text-[#C6A46A] text-xs font-semibold uppercase tracking-[0.18em]"
+                  >
+                    Request Boutique Order
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Toast Notification */}
+          {toastMessage && (
+            <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 bg-[#100D0B] text-[#F7F2EA] border border-[#C6A46A] px-5 py-3.5 shadow-2xl flex items-center gap-3 text-xs tracking-wide sm:max-w-sm">
+              <SparklesIcon className="w-4 h-4 text-[#C6A46A] shrink-0" />
+              <span>{toastMessage}</span>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const rootElement = document.getElementById('root');
+    const root = ReactDOM.createRoot(rootElement);
+    root.render(<NasirZariCornerApp />);
+  </script>
+</body>
+</html>
